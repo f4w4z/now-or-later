@@ -1,0 +1,16 @@
+world: random 2
+                             true error      estimated error (and % wrong answers)
+model                        full  visible           exact planner           noisy planner    noisy, 10x questions
+the true world              0.000    0.000            0.000 (0.0%)            0.212 (2.6%)            0.063 (2.6%)
+plain, 50k samples          0.054    0.053            0.066 (5.2%)            0.226 (5.9%)            0.090 (5.9%)
+plain, 5k samples           0.130    0.129           0.137 (14.7%)           0.238 (14.9%)           0.151 (14.9%)
+plain, 1k samples           0.245    0.244           0.257 (28.1%)           0.303 (28.1%)           0.258 (28.1%)
+undertrained, 50k           0.372    0.356           0.357 (39.7%)           0.394 (39.9%)           0.357 (39.9%)
+weight decay, 50k           0.084    0.081            0.089 (6.9%)            0.211 (7.5%)            0.106 (7.5%)
+label smoothing 0.1, 50k    0.077    0.071            0.080 (5.1%)            0.226 (5.9%)            0.101 (5.9%)
+label smoothing 0.3, 50k    0.174    0.147            0.154 (4.9%)            0.278 (6.2%)            0.162 (6.2%)
+label smoothing 0.5, 50k    0.283    0.235            0.237 (4.7%)            0.332 (7.1%)            0.245 (7.0%)
+questions: 2112000 (first two), 21120000 (last); probes 5280
+exact planner          rank correlation with true error +0.98, estimate / visible error 1.00 to 1.24
+noisy planner          rank correlation with true error +0.93, estimate / visible error 1.11 to 4.27
+noisy, 10x questions   rank correlation with true error +0.98, estimate / visible error 1.00 to 1.71

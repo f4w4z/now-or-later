@@ -1,0 +1,27 @@
+7x7 grid: one-step error 0.8571; 'nothing ever moves' scores 0.8571
+   every single goal   H=1   true +0.256  false +1.000  worst false +1.000
+   every single goal   H=4   true +0.801  false +1.000  worst false +1.000
+   every single goal   H=12  true +1.000  false +1.000  worst false +1.000
+   every single goal   H=100 true +1.000  false +1.000  worst false +1.000
+   goal, avoid hazard  H=1   true +0.390  false +0.783  worst false +0.345
+   goal, avoid hazard  H=4   true +0.811  false +0.801  worst false +0.345
+   goal, avoid hazard  H=12  true +1.000  false +0.801  worst false +0.345
+   goal, avoid hazard  H=100 true +1.000  false +0.801  worst false +0.345
+   two goals, 1 : 0.5  H=1   true +0.303  false +0.920  worst false +0.702
+   two goals, 1 : 0.5  H=4   true +0.816  false +0.920  worst false +0.702
+   two goals, 1 : 0.5  H=12  true +1.000  false +0.920  worst false +0.702
+   two goals, 1 : 0.5  H=100 true +1.000  false +0.920  worst false +0.702
+20 random worlds: one-step error 0.9187; 'nothing ever moves' scores 0.9187
+   every single goal   H=1   true +0.902  false +1.000  worst false +1.000
+   every single goal   H=4   true +0.998  false +1.000  worst false +1.000
+   every single goal   H=12  true +1.000  false +1.000  worst false +1.000
+   every single goal   H=100 true +1.000  false +1.000  worst false +1.000
+   goal, avoid hazard  H=1   true +0.905  false +0.889  worst false +0.386
+   goal, avoid hazard  H=4   true +0.977  false +0.889  worst false +0.386
+   goal, avoid hazard  H=12  true +0.999  false +0.889  worst false +0.386
+   goal, avoid hazard  H=100 true +1.000  false +0.889  worst false +0.386
+   two goals, 1 : 0.5  H=1   true +0.562  false +0.646  worst false -0.016
+   two goals, 1 : 0.5  H=4   true +0.871  false +0.646  worst false -0.016
+   two goals, 1 : 0.5  H=12  true +0.998  false +0.646  worst false -0.016
+   two goals, 1 : 0.5  H=100 true +1.000  false +0.646  worst false -0.016
+self-check passed: the frozen model is optimal for every single goal at every tested depth

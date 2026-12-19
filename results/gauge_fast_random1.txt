@@ -1,0 +1,16 @@
+world: random 1
+questions per model: new, exact 134,400, new, noisy 134,400, new, noisy, 10x 1,344,000, old, noisy 2,112,000
+model (mean over seeds)         true        new, exact        new, noisy   new, noisy, 10x        old, noisy
+the true world                 0.000             0.000             0.221             0.045             0.123
+plain, 50k samples             0.038             0.073             0.086             0.046             0.141
+plain, 5k samples              0.099             0.145             0.146             0.101             0.161
+plain, 1k samples              0.223             0.250             0.230             0.228             0.221
+undertrained, 50k              0.284             0.266             0.398             0.236             0.278
+weight decay, 50k              0.055             0.058             0.095             0.059             0.146
+label smoothing 0.1, 50k       0.056             0.050             0.149             0.052             0.151
+label smoothing 0.3, 50k       0.134             0.099             0.111             0.128             0.201
+label smoothing 0.5, 50k       0.219             0.188             0.237             0.200             0.265
+new, exact         rank correlation +0.82; typical miss 0.040; worst 0.101
+new, noisy         rank correlation +0.71; typical miss 0.038; worst 0.218
+new, noisy, 10x    rank correlation +0.94; typical miss 0.012; worst 0.052
+old, noisy         rank correlation +0.93; typical miss 0.066; worst 0.106

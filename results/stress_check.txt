@@ -1,0 +1,11 @@
+world                          deadline: free (fog = n+1)   now-or-later: free (ideal = n)
+random, 2 states, 2 actions    5-6 vs 3   ok   0%        3-3 vs 2   ok   0%
+random, 3 states, 2 actions    4-6 vs 4   ok  90%        3-3 vs 3   ok 100%
+random, 4 states, 2 actions    5-5 vs 5   ok 100%        4-4 vs 4   ok 100%
+random, 5 states, 2 actions    6-6 vs 6   ok 100%        5-5 vs 5   ok 100%
+random, 6 states, 2 actions    7-7 vs 7   ok 100%        6-6 vs 6   ok 100%
+random, 6 states, 4 actions    7-7 vs 7   ok 100%        6-6 vs 6   ok 100%
+grid 3x3                       10-10 vs 10  ok 100%        9-9 vs 9   ok 100%
+grid 4x4                       17-17 vs 17  ok 100%        16-16 vs 16  ok 100%
+crossroads, 5 states           30-30 vs 6   ok   0%        5-5 vs 5   ok 100%
+uneven fog in crossroads worlds (error 0.324): 0 different choices of 250000 on deadline tasks; 7628 of 50000 on random now-or-later tasks

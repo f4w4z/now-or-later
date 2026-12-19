@@ -1,0 +1,16 @@
+world: slippery 4x4 grid
+questions per model: new, exact 117,600, new, noisy 117,600, new, noisy, 10x 1,176,000, old, noisy 1,848,000
+model (mean over seeds)         true        new, exact        new, noisy   new, noisy, 10x        old, noisy
+the true world                 0.000             0.000             0.225             0.000             0.219
+plain, 50k samples             0.020             0.143             0.095             0.035             0.216
+plain, 5k samples              0.060             0.191             0.167             0.059             0.223
+plain, 1k samples              0.135             0.131             0.174             0.150             0.243
+undertrained, 50k              0.257             0.246             0.245             0.255             0.359
+weight decay, 50k              0.026             0.134             0.138             0.018             0.224
+label smoothing 0.1, 50k       0.085             0.070             0.000             0.042             0.256
+label smoothing 0.3, 50k       0.247             0.213             0.177             0.239             0.370
+label smoothing 0.5, 50k       0.410             0.367             0.283             0.400             0.486
+new, exact         rank correlation +0.56; typical miss 0.061; worst 0.199
+new, noisy         rank correlation +0.53; typical miss 0.084; worst 0.235
+new, noisy, 10x    rank correlation +0.90; typical miss 0.022; worst 0.056
+old, noisy         rank correlation +0.91; typical miss 0.142; worst 0.213

@@ -1,0 +1,7 @@
+1) fog k=0.05: error 0.543, different choices 0 of 134800
+2) n=4: exactly n+1=5 free numbers left in 20/20 worlds
+3) n=4: largest error of recovered P: median 1.5e-15, max 7.5e-15
+2) n=5: exactly n+1=6 free numbers left in 20/20 worlds
+3) n=5: largest error of recovered P: median 1.6e-15, max 5.7e-15
+2) n=6: exactly n+1=7 free numbers left in 20/20 worlds
+3) n=6: largest error of recovered P: median 2.5e-15, max 9.2e-15

@@ -1,0 +1,8 @@
+random local, 4 states, 2 actions  eta=1e-05 worlds 10/10  questions 138-138  policies 3-3  best cheat's error 1.7e-04  proven bound 4.7e-02  cheats that passed 10  eta small enough 10
+random local, 4 states, 2 actions  eta=1e-06 worlds 10/10  questions 138-138  policies 3-3  best cheat's error 1.4e-05  proven bound 4.7e-03  cheats that passed 10  eta small enough 10
+random local, 6 states, 2 actions  eta=1e-05 worlds 10/10  questions 338-338  policies 3-3  best cheat's error 2.7e-04  proven bound 2.0e-01  cheats that passed 10  eta small enough 10
+random local, 6 states, 2 actions  eta=1e-06 worlds 10/10  questions 338-338  policies 3-3  best cheat's error 2.9e-05  proven bound 2.0e-02  cheats that passed 10  eta small enough 10
+random local, 6 states, 3 actions  eta=1e-05 worlds 10/10  questions 434-530  policies 4-5  best cheat's error 5.2e-04  proven bound 2.3e-01  cheats that passed 10  eta small enough 10
+random local, 6 states, 3 actions  eta=1e-06 worlds 10/10  questions 434-530  policies 4-5  best cheat's error 4.9e-05  proven bound 2.3e-02  cheats that passed 10  eta small enough 10
+grid 3x3                           eta=1e-05 worlds 1/1  questions 1253-1253  policies 5-5  best cheat's error 2.8e-04  proven bound 1.4e+00  cheats that passed 1  eta small enough 1
+grid 3x3                           eta=1e-06 worlds 1/1  questions 1253-1253  policies 5-5  best cheat's error 1.8e-05  proven bound 1.4e-01  cheats that passed 1  eta small enough 1
