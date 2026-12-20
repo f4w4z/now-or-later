@@ -22,19 +22,22 @@ Run every command from this folder.
 | Checks of the theory: crossroads worlds; Table 1 | `python stress_check.py` | 2 min |
 | Checks of the theory: frozen model | `python frozen_check.py` | 2 min |
 | Table 2 | `python finite_exam.py` | 26 s |
-| Figure 1, grid | `python learned_check.py 5` | 2 min |
-| Figure 1, random world 1 | `python learned_check.py 5 1` | 2 min |
-| Figure 1, random world 2 | `python learned_check.py 5 2` | 2 min |
-| Table 3 | `python big_check.py` | 11 min |
-| Table 4 | `python latent_check.py` | 3 min |
-| Table 5, grid | `python gauge_fast.py` | 4 min |
-| Table 5, random world 1 | `python gauge_fast.py 1` | 4 min |
-| Table 5, random world 2 | `python gauge_fast.py 2` | 4 min |
-| Extra numerical checks of the theorems | `python proof_check.py` | 3 s |
+| Figure 2, grid | `python learned_check.py 5` | 2 min |
+| Figure 2, random world 1 | `python learned_check.py 5 1` | 2 min |
+| Figure 2, random world 2 | `python learned_check.py 5 2` | 2 min |
+| Table 3, grid | `python planner_check.py` | 2 min |
+| Table 3, random world 1 | `python planner_check.py 1` | 2 min |
+| Table 3, random world 2 | `python planner_check.py 2` | 2 min |
+| Table 4 | `python big_check.py` | 11 min |
+| Table 5 | `python latent_check.py` | 3 min |
+| Table 6, grid | `python gauge_fast.py` | 4 min |
+| Table 6, random world 1 | `python gauge_fast.py 1` | 4 min |
+| Table 6, random world 2 | `python gauge_fast.py 2` | 4 min |
+| Figure 1 values and extra checks of the theorems | `python proof_check.py` | 3 s |
 
-`big_check.py` and `latent_check.py` use up to 6 processes. They write `big_check.json` and `latent_check.json` to the current folder. The versions behind the paper's tables are in `results/`, with the printed output of every script.
+`planner_check.py`, `big_check.py` and `latent_check.py` use up to 6 processes. The last two write `big_check.json` and `latent_check.json` to the current folder. The versions behind the paper's tables are in `results/`, with the printed output of every script.
 
-In Table 5, "Gauge" is the `new, noisy, 10x` line of the output and "Staged" is the `old, noisy` line. `gauge.py` is the staged version and can also be run alone.
+In Table 6, "Gauge" is the `new, noisy, 10x` line of the output and "Staged" is the `old, noisy` line. `gauge.py` is the staged version and can also be run alone.
 
 The times are from one run on the laptop above, with six of the smaller scripts running at once.
 

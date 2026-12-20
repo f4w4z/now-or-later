@@ -95,4 +95,13 @@ xi = rng.normal(size=(2, z.size)) * 0.05
 est = Z * (1 - 2 * (kappa * (z - zs) + xi[0] - xi[1] > 0).mean())
 assert abs(est - zs) < 5 * Z / np.sqrt(z.size)
 print(f"Theorem 7: estimate {est:.4f}, true switch point {zs}")
+
+# The worked example of Figure 1. States: start, N, M, goal. Action 0 takes the small payment, action 1 heads for the goal.
+world = np.zeros((4, 2, 4))
+world[0, 0, 1] = world[0, 1, 2] = world[1, :, 1] = world[2, :, 3] = world[3, :, 3] = 1
+goal, pay = np.eye(4)[3], 0.6 * np.eye(4)[1]
+for M, plain, paid in ((world, (0, 1), (0.6, 1)), (0.5 * world + 0.125, (0.25, 0.5), (0.625, 0.575))):
+    V = (M @ goal).max(1)
+    assert np.allclose((M @ V)[0], plain) and np.allclose((M @ (pay + V))[0], paid)
+print("Figure 1: all eight values match")
 print("all checks passed")
