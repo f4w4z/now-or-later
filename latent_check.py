@@ -177,10 +177,12 @@ def main():
     for c in SETTINGS:
         rows = np.array([[r[k] for k in cols] for r in res if (r["samples"], r["mix"]) == c])
         print(f"samples {c[0]}, mix {c[1]}: " + ", ".join(f"{k} {m:.3f}+-{d:.3f}" for k, m, d in zip(cols, rows.mean(0), rows.std(0))))
+    for r in res:
+        r["failure"] = 1 - r["success"]
     rank = lambda x: np.argsort(np.argsort(x))
     print("rank correlation with one-step error: " + ", ".join(
         f"{t} {np.corrcoef(rank([r['error'] for r in res]), rank([r[t] for r in res]))[0, 1]:+.2f}"
-        for t in ("price loss", "plan loss", *L.make_tasks(np.random.default_rng(0), 1))))
+        for t in ("price loss", "plan loss", "failure", *L.make_tasks(np.random.default_rng(0), 1))))
     assert all(r["changed deadline"] < 1e-3 and r["changed goal"] < 1e-3 for r in res)  # exact up to rounding ties
 
 
