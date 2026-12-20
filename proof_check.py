@@ -30,7 +30,7 @@ def world(n, A):
     return rng.dirichlet(np.ones(n), (n, A))
 
 
-# Theorem 5 needs more than C1, C2 and impossible transitions: jump-anywhere worlds.
+# Theorem 9 needs more than C1, C2 and impossible transitions: jump-anywhere worlds.
 for n in (2, 3, 5):
     P = np.tile(np.eye(n), (n, 1, 1))                     # action j leads to state j, from everywhere
     D = np.array([P[s, a] - P[s, b] for s in range(n) for a in range(n) for b in range(a)])
@@ -44,7 +44,7 @@ for n in (2, 3, 5):
         assert all((x == y).all() for x, y in zip(later(P, r1, r), later(F, r1, r)))
     print(f"jump-anywhere, n={n}: a model with error {0.5 * np.abs(F - P).sum(2).mean():.2f} passes every now-or-later task tried")
 
-# Theorem 2 and the converse of Theorem 4.
+# Theorem 2 and the converse of Theorem 8.
 for _ in range(300):
     n, A = rng.integers(2, 7), rng.integers(2, 5)
     P, k = world(n, A), rng.uniform(0.02, 3)
@@ -72,7 +72,7 @@ for _ in range(300):
     r = rng.normal(size=n)
     assert all((x == y).all() for x, y in zip(deadline(P, r, 4), deadline(F, r, 4)))
 
-# Theorem 6: value bound 6 * eps.
+# Theorem 10: value bound 6 * eps.
 worst = 0
 for _ in range(20000):
     n, A = rng.integers(2, 5), rng.integers(2, 4)
@@ -82,26 +82,51 @@ for _ in range(20000):
     gap = np.abs(F @ (r1 + (F @ r).max(1)) - P @ (r1 + (P @ r).max(1))).max()
     worst = max(worst, gap / eps)
 assert worst <= 6 + 1e-9
-print(f"Theorem 6: largest value change is {worst:.2f} eps, bound 6 eps")
+print(f"Theorem 10: largest value change is {worst:.2f} eps, bound 6 eps")
 
-# Theorem 7: a noisy correct answer does not show that the noise-free choice is correct.
+# Theorem 11: a noisy correct answer does not show that the noise-free choice is correct.
 lead, noise = -0.02, 0.05
 share = (lead + noise * (rng.normal(size=100000) - rng.normal(size=100000)) > 0).mean()
-print(f"Theorem 7: the action the model rates worse is picked {100 * share:.0f}% of the time under noise")
+print(f"Theorem 11: the action the model rates worse is picked {100 * share:.0f}% of the time under noise")
 # Unbiasedness, at a non-zero switch point and with kappa != 1.
 Z, zs, kappa = 2.0, 0.37, 0.6
 z = rng.uniform(-Z, Z, 4_000_000)
 xi = rng.normal(size=(2, z.size)) * 0.05
 est = Z * (1 - 2 * (kappa * (z - zs) + xi[0] - xi[1] > 0).mean())
 assert abs(est - zs) < 5 * Z / np.sqrt(z.size)
-print(f"Theorem 7: estimate {est:.4f}, true switch point {zs}")
+print(f"Theorem 11: estimate {est:.4f}, true switch point {zs}")
 
-# The worked example of Figure 1. States: start, N, M, goal. Action 0 takes the small payment, action 1 heads for the goal.
-world = np.zeros((4, 2, 4))
-world[0, 0, 1] = world[0, 1, 2] = world[1, :, 1] = world[2, :, 3] = world[3, :, 3] = 1
-goal, pay = np.eye(4)[3], 0.6 * np.eye(4)[1]
-for M, plain, paid in ((world, (0, 1), (0.6, 1)), (0.5 * world + 0.125, (0.25, 0.5), (0.625, 0.575))):
-    V = (M @ goal).max(1)
-    assert np.allclose((M @ V)[0], plain) and np.allclose((M @ (pay + V))[0], paid)
-print("Figure 1: all eight values match")
+# The worked example of Figure 1. States: start, N, M, goal. Action 0 goes to N, action 1 heads for the goal.
+example = np.zeros((4, 2, 4))
+example[0, 0, 1] = example[0, 1, 2] = example[1, :, 1] = example[2, :, 3] = example[3, :, 3] = 1
+goal = np.eye(4)[3]
+for M, want in ((example, (0, 1)), (0.5 * example + 0.125, (0.25, 0.5))):
+    assert np.allclose(scores(M, goal, 2)[1][0], want)
+print("Figure 1: all four values match; a sure 0.6 is refused at 1 and taken at 0.5")
+
+# Theorem 4, with independent code: average reward over a fine grid of payments.
+z = (np.arange(100_000) + 0.5) / 100_000
+for v, x, y in rng.random((50, 3)):
+    w, w_best = min(x, y), max(x, y)
+    lost = np.maximum(z, w_best).mean() - np.where(v > z, w, z).mean()
+    assert abs(lost - (w_best ** 2 - w ** 2) / 2 - (v - w) ** 2 / 2) < 1e-4
+
+# Theorems 5 and 6 and Proposition 7 in small random worlds.
+worst = 0
+for _ in range(300):
+    n, A = rng.integers(2, 6), rng.integers(2, 4)
+    P, r = world(n, A), rng.random((20_000, n))
+    F = P + rng.uniform(0, 1) * (world(n, A) - P)
+    q = r @ F[0].T
+    a = q.argmax(1)
+    gap = q.max(1) - (r @ P[0].T)[np.arange(len(a)), a]
+    loss, p = (gap ** 2).mean() / 2, np.bincount(a, minlength=A) / len(a)
+    tv = 0.5 * np.abs(F[0] - P[0]).sum(1)
+    ok = p > 0.01
+    worst = max(worst, (tv[ok] / (3 * np.sqrt(3 * n * loss / p[ok] ** 3))).max())
+    k, nu, T, r = rng.uniform(0.1, 0.9), rng.dirichlet(np.ones(n)), rng.integers(1, 5), rng.random(n)
+    V, W = scores(k * P + (1 - k) * nu, r, T)[-1].max(1), scores(P, r, T)[-1].max(1)
+    assert ((V - W) ** 2).mean() / 2 >= (1 - k ** T) ** 2 * W.var() / 2 - 1e-12
+assert worst <= 1
+print(f"Theorem 6: the true error is at most {worst:.2f} of the bound")
 print("all checks passed")

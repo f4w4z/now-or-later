@@ -18,6 +18,7 @@ from multiprocessing import Pool
 import numpy as np
 SEEDS = int(sys.argv[1]) if len(sys.argv) > 1 else 5
 import learned_check as L
+import price
 from worlds import grid
 
 N, PIX, K, HIDDEN, VAR = 5, 10, 50, 128, 0.15
@@ -25,6 +26,8 @@ P0 = grid(N)
 P = 0.8 * P0 + 0.2 * P0.mean(1, keepdims=True)
 n, A = P.shape[:2]
 L.P, L.n, L.A = P, n, A
+PRICED = price.make_tasks(n, count=100)
+REFS = price.references(P, PRICED)
 SETTINGS = [(50_000, 0.0), (50_000, 0.01), (50_000, 0.1), (50_000, 0.3), (50_000, 0.5), (2_000, 0.0)]
 
 
@@ -110,6 +113,22 @@ def score(q, s, T, read, tasks):
     return np.mean(out)
 
 
+def priced(q, s, T, read):
+    """price.measure for a planner that sees a fresh image at every step and plans in latent space."""
+    rows, at = [], np.arange(len(s))
+    for (r, steps), ref in zip(PRICED, REFS):
+        V, W = read @ r, r
+        for _ in range(steps):
+            Q = T @ V
+            z = q @ Q
+            a = z.argmax(1)
+            w = P[s, a] @ W                                # true value from each image
+            W = np.array([w[s == x].mean() for x in range(n)])
+            V = Q.max(1)
+        rows.append(price.summary(z[at, a], w, ref[0][s], ref[1][s]))
+    return np.mean(rows, 0) * (1000, 1000, 1)
+
+
 def run(job):
     (samples, mix), seed = job
     rng = np.random.default_rng(seed)
@@ -126,7 +145,9 @@ def run(job):
     q = encode(w, render(s, rng))[1]
     noisy = 0.5 * T + 0.5 / K                              # extra noise after training
     changed = {t: np.mean([(choices(q, T, read, x) != choices(q, noisy, read, x)).mean() for x in v]) for t, v in tasks.items()}
-    return {"samples": samples, "mix": mix, "seed": seed, "error": error(T), "error_noisy": error(noisy),
+    keys = ("price loss", "plan loss", "success")
+    return {**dict(zip(keys, priced(q, s, T, read))), **dict(zip([k + " noisy" for k in keys], priced(q, s, noisy, read))),
+            "samples": samples, "mix": mix, "seed": seed, "error": error(T), "error_noisy": error(noisy),
             "used": int((q_fit.mean(0) > 0.002).sum()), "state_known": (read[q_fit.argmax(1)].argmax(1) == s_fit).mean(),
             "fog": L.fog_fit(in_states(T))[1], **{t: score(q, s, T, read, v) for t, v in tasks.items()},
             **{"changed " + t: c for t, c in changed.items()}}
@@ -159,7 +180,7 @@ def main():
     rank = lambda x: np.argsort(np.argsort(x))
     print("rank correlation with one-step error: " + ", ".join(
         f"{t} {np.corrcoef(rank([r['error'] for r in res]), rank([r[t] for r in res]))[0, 1]:+.2f}"
-        for t in L.make_tasks(np.random.default_rng(0), 1)))
+        for t in ("price loss", "plan loss", *L.make_tasks(np.random.default_rng(0), 1))))
     assert all(r["changed deadline"] < 1e-3 and r["changed goal"] < 1e-3 for r in res)  # exact up to rounding ties
 
 

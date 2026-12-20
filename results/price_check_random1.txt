@@ -1,0 +1,30 @@
+Losses are in units of 0.001; mean +- standard deviation over seeds
+network                     error        price loss         plan loss       success %  wrong deadline % wrong now/later %
+plain, 50k samples          0.052    0.023 +- 0.002    0.561 +- 0.029     99.5 +- 0.0       16.9 +- 0.5        4.5 +- 0.6
+plain, 5k samples           0.121    0.216 +- 0.043    3.765 +- 0.347     96.4 +- 0.3       36.7 +- 0.9       15.6 +- 1.4
+plain, 1k samples           0.253    2.089 +- 0.128   14.684 +- 1.052     86.0 +- 1.0       53.5 +- 2.2       31.5 +- 1.4
+undertrained, 50k           0.385    2.886 +- 0.112   27.669 +- 1.600     73.3 +- 1.6       56.9 +- 1.2       43.7 +- 1.4
+weight decay, 50k           0.081    0.129 +- 0.012    0.967 +- 0.050     99.1 +- 0.0       20.5 +- 0.9        6.5 +- 0.4
+label smoothing 0.1, 50k    0.078    0.252 +- 0.017    0.510 +- 0.039     99.5 +- 0.0       16.5 +- 0.6        4.6 +- 0.5
+label smoothing 0.3, 50k    0.179    1.882 +- 0.038    0.478 +- 0.036     99.6 +- 0.0       15.7 +- 0.7        7.1 +- 0.5
+label smoothing 0.5, 50k    0.291    4.688 +- 0.041    0.448 +- 0.037     99.6 +- 0.0       15.2 +- 0.8       12.0 +- 0.4
+rank correlation with one-step error, 40 networks: price loss 0.91, success 0.29, wrong deadline 0.31, wrong now/later 0.86, total loss 0.95
+same for the price loss estimated from real attempts: 1,600: 0.76, 11,200: 0.85, 100,800: 0.89
+largest error / bound at T = 1: 0.115
+
+planner      noise       success %        price loss    with raw score
+exact          0.0    100.0 +- 0.0    0.000 +- 0.000    0.000 +- 0.000
+exact          0.1    100.0 +- 0.0    0.239 +- 0.000    0.239 +- 0.000
+exact          0.3    100.0 +- 0.0    1.911 +- 0.000    1.911 +- 0.000
+exact          0.5    100.0 +- 0.0    4.757 +- 0.000    4.757 +- 0.000
+exact          0.8    100.0 +- 0.0   10.483 +- 0.000   10.483 +- 0.000
+sequences      0.0     94.2 +- 0.0    0.000 +- 0.000    3.328 +- 0.000
+sequences      0.1     94.0 +- 0.0    0.185 +- 0.000    4.265 +- 0.000
+sequences      0.3     93.7 +- 0.0    1.508 +- 0.000    6.189 +- 0.000
+sequences      0.5     92.9 +- 0.0    3.791 +- 0.000    8.027 +- 0.000
+sequences      0.8     91.0 +- 0.0    8.334 +- 0.000   10.425 +- 0.000
+sampled        0.0     87.0 +- 0.1    0.000 +- 0.000    3.779 +- 0.020
+sampled        0.1     85.7 +- 0.1    0.144 +- 0.001    3.396 +- 0.030
+sampled        0.3     81.6 +- 0.2    1.082 +- 0.005    3.018 +- 0.029
+sampled        0.5     75.1 +- 0.1    2.443 +- 0.007    3.231 +- 0.019
+sampled        0.8     51.4 +- 0.4    3.801 +- 0.031    6.539 +- 0.080

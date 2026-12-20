@@ -1,8 +1,9 @@
 jump-anywhere, n=2: a model with error 0.45 passes every now-or-later task tried
 jump-anywhere, n=3: a model with error 0.60 passes every now-or-later task tried
 jump-anywhere, n=5: a model with error 0.72 passes every now-or-later task tried
-Theorem 6: largest value change is 5.27 eps, bound 6 eps
-Theorem 7: the action the model rates worse is picked 39% of the time under noise
-Theorem 7: estimate 0.3714, true switch point 0.37
-Figure 1: all eight values match
+Theorem 10: largest value change is 5.27 eps, bound 6 eps
+Theorem 11: the action the model rates worse is picked 39% of the time under noise
+Theorem 11: estimate 0.3714, true switch point 0.37
+Figure 1: all four values match; a sure 0.6 is refused at 1 and taken at 0.5
+Theorem 6: the true error is at most 0.24 of the bound
 all checks passed

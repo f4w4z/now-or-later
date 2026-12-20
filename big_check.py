@@ -17,8 +17,11 @@ from multiprocessing import Pool
 import numpy as np
 SEEDS = int(sys.argv[1]) if len(sys.argv) > 1 else 5
 import learned_check as L
+import price
 
 N, SAMPLES, STEPS, HIDDEN = 20, 200_000, 10_000, 128
+
+EXTRA = ("price loss", "plan loss", "failure")  # losses in units of 0.001, see price.py
 
 
 def build():
@@ -39,6 +42,8 @@ def build():
 
 MOVE, P, X = build()
 L.P, L.XIN, L.n, L.A = P, X, N * N, 4
+PRICED = price.make_tasks(N * N, count=50)
+REFS = price.references(P, PRICED)
 
 
 def to_goal(g):
@@ -97,8 +102,9 @@ def run(job):
     left, cleaned = rest(F)
     scores = {t: L.wrong(F, v) for t, v in tasks.items()}
     assert abs(L.wrong(cleaned, tasks["deadline"]) - scores["deadline"]) < 1e-3  # same choices, up to rounding
+    loss, worse, success = price.measure(F, P, PRICED, REFS)
     return {"data": kind, "samples": samples, "smooth": smooth, "seed": seed, "error": tv.mean(),
-            "error_on_data": (tv * seen).sum() / seen.sum(), "unseen": (seen == 0).mean(), "k": k, "fog": share, "rest": left, **scores}
+            "error_on_data": (tv * seen).sum() / seen.sum(), "unseen": (seen == 0).mean(), "k": k, "fog": share, "rest": left, "price loss": 1000 * loss, "plan loss": 1000 * worse, "failure": 1 - success, **scores}
 
 
 def main():
@@ -112,7 +118,7 @@ def main():
     with Pool(min(6, os.cpu_count())) as pool:
         res = pool.map(run, [(c, seed) for c in SETTINGS for seed in range(SEEDS)], chunksize=1)
     json.dump(res, open("big_check.json", "w"), indent=1, default=float)
-    cols = ["error", "error_on_data", "unseen", "fog", "rest", *tasks]
+    cols = ["error", "error_on_data", "unseen", "fog", "rest", *EXTRA, *tasks]
     print(f"{'data':8s}{'samples':>8s}{'smooth':>7s}" + "".join(f"{c:>18s}" for c in cols))
     for c in SETTINGS:
         rows = np.array([[r[x] for x in cols] for r in res if (r["data"], r["samples"], r["smooth"]) == c])
@@ -122,7 +128,7 @@ def main():
         for kind in ("even", "uneven", None):
             sub = [r for r in res if kind in (None, r["data"])]
             print(f"rank correlation with {target} ({kind or 'all'}, {len(sub)} models): " + ", ".join(
-                f"{t} {np.corrcoef(rank([r[target] for r in sub]), rank([r[t] for r in sub]))[0, 1]:+.2f}" for t in tasks))
+                f"{t} {np.corrcoef(rank([r[target] for r in sub]), rank([r[t] for r in sub]))[0, 1]:+.2f}" for t in (*EXTRA, *tasks)))
 
 
 if __name__ == "__main__":

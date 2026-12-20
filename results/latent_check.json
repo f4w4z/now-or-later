@@ -1,5 +1,11 @@
 [
  {
+  "price loss": 1.2877844415436246,
+  "plan loss": 14.968156304621516,
+  "success": 0.9344220878298641,
+  "price loss noisy": 24.202077837092066,
+  "plan loss noisy": 14.968156304621516,
+  "success noisy": 0.9344220878298641,
   "samples": 50000,
   "mix": 0.0,
   "seed": 0,
@@ -20,6 +26,12 @@
   "changed T=8": 0.13924
  },
  {
+  "price loss": 0.669159680737447,
+  "plan loss": 6.862863165178474,
+  "success": 0.9688127985607273,
+  "price loss noisy": 27.20455171613147,
+  "plan loss noisy": 6.862863165178474,
+  "success noisy": 0.9688127985607273,
   "samples": 50000,
   "mix": 0.0,
   "seed": 1,
@@ -40,6 +52,12 @@
   "changed T=8": 0.12004
  },
  {
+  "price loss": 0.029358484595993228,
+  "plan loss": 0.9814696508316423,
+  "success": 0.9968635064986487,
+  "price loss noisy": 23.731131670691973,
+  "plan loss noisy": 0.9814696508316423,
+  "success noisy": 0.9968635064986487,
   "samples": 50000,
   "mix": 0.0,
   "seed": 2,
@@ -60,6 +78,12 @@
   "changed T=8": 0.10988000000000002
  },
  {
+  "price loss": 0.35305089552351354,
+  "plan loss": 4.368238759545645,
+  "success": 0.9829603007327846,
+  "price loss noisy": 24.33254004558085,
+  "plan loss noisy": 4.368238759545645,
+  "success noisy": 0.9829603007327846,
   "samples": 50000,
   "mix": 0.0,
   "seed": 3,
@@ -80,6 +104,12 @@
   "changed T=8": 0.10747999999999999
  },
  {
+  "price loss": 0.7220740679177489,
+  "plan loss": 8.660465110681308,
+  "success": 0.9632387976353839,
+  "price loss noisy": 26.291959819798606,
+  "plan loss noisy": 8.660465110681308,
+  "success noisy": 0.9632387976353839,
   "samples": 50000,
   "mix": 0.0,
   "seed": 4,
@@ -100,6 +130,12 @@
   "changed T=8": 0.12512
  },
  {
+  "price loss": 1.3163004101380509,
+  "plan loss": 15.087815680864647,
+  "success": 0.9339414469902634,
+  "price loss noisy": 24.427275179621798,
+  "plan loss noisy": 15.087815680864647,
+  "success noisy": 0.9339414469902634,
   "samples": 50000,
   "mix": 0.01,
   "seed": 0,
@@ -120,6 +156,12 @@
   "changed T=8": 0.13256
  },
  {
+  "price loss": 0.7004646401270492,
+  "plan loss": 6.983499738438118,
+  "success": 0.9682788392141478,
+  "price loss noisy": 27.497715754163,
+  "plan loss noisy": 6.983499738438118,
+  "success noisy": 0.9682788392141478,
   "samples": 50000,
   "mix": 0.01,
   "seed": 1,
@@ -140,6 +182,12 @@
   "changed T=8": 0.11376
  },
  {
+  "price loss": 0.04285885648934475,
+  "plan loss": 1.0267955375576912,
+  "success": 0.9967258840666815,
+  "price loss noisy": 24.024211841398287,
+  "plan loss noisy": 1.0267955375576912,
+  "success noisy": 0.9967258840666815,
   "samples": 50000,
   "mix": 0.01,
   "seed": 2,
@@ -160,6 +208,12 @@
   "changed T=8": 0.10472
  },
  {
+  "price loss": 0.29895892732863005,
+  "plan loss": 3.8916114217832787,
+  "success": 0.9846535921701374,
+  "price loss noisy": 24.73630290535945,
+  "plan loss noisy": 3.8916114217832787,
+  "success noisy": 0.9846535921701374,
   "samples": 50000,
   "mix": 0.01,
   "seed": 3,
@@ -180,6 +234,12 @@
   "changed T=8": 0.10439999999999999
  },
  {
+  "price loss": 0.6840108503861946,
+  "plan loss": 8.164121410156474,
+  "success": 0.9653404707799231,
+  "price loss noisy": 26.936616652710246,
+  "plan loss noisy": 8.164121410156474,
+  "success noisy": 0.9653404707799231,
   "samples": 50000,
   "mix": 0.01,
   "seed": 4,
@@ -200,6 +260,12 @@
   "changed T=8": 0.11804
  },
  {
+  "price loss": 2.6481567467328446,
+  "plan loss": 15.326007145573595,
+  "success": 0.9330513170216748,
+  "price loss noisy": 26.777381547414297,
+  "plan loss noisy": 15.326007145573595,
+  "success noisy": 0.9330513170216748,
   "samples": 50000,
   "mix": 0.1,
   "seed": 0,
@@ -220,6 +286,12 @@
   "changed T=8": 0.0718
  },
  {
+  "price loss": 2.443484389005772,
+  "plan loss": 7.218253421151042,
+  "success": 0.9675203280961737,
+  "price loss noisy": 29.621250918559934,
+  "plan loss noisy": 7.218253421151042,
+  "success noisy": 0.9675203280961737,
   "samples": 50000,
   "mix": 0.1,
   "seed": 1,
@@ -240,6 +312,12 @@
   "changed T=8": 0.06272
  },
  {
+  "price loss": 1.3749612427464113,
+  "plan loss": 1.1776170225274083,
+  "success": 0.9961977559624038,
+  "price loss noisy": 26.773408808657987,
+  "plan loss noisy": 1.1776170225274083,
+  "success noisy": 0.9961977559624038,
   "samples": 50000,
   "mix": 0.1,
   "seed": 2,
@@ -260,6 +338,12 @@
   "changed T=8": 0.06348000000000001
  },
  {
+  "price loss": 1.5905492733527165,
+  "plan loss": 4.1359752512137105,
+  "success": 0.9842393538821862,
+  "price loss noisy": 27.434972096204806,
+  "plan loss noisy": 4.1359752512137105,
+  "success noisy": 0.9842393538821862,
   "samples": 50000,
   "mix": 0.1,
   "seed": 3,
@@ -280,6 +364,12 @@
   "changed T=8": 0.0546
  },
  {
+  "price loss": 1.8197429097582176,
+  "plan loss": 2.2080472261326616,
+  "success": 0.99158749051289,
+  "price loss noisy": 29.94213664663463,
+  "plan loss noisy": 2.2080472261326616,
+  "success noisy": 0.99158749051289,
   "samples": 50000,
   "mix": 0.1,
   "seed": 4,
@@ -300,6 +390,12 @@
   "changed T=8": 0.05708
  },
  {
+  "price loss": 8.964548626511693,
+  "plan loss": 8.007930400534002,
+  "success": 0.9655161916583862,
+  "price loss noisy": 31.73044045409675,
+  "plan loss noisy": 8.007930400534002,
+  "success noisy": 0.9655161916583862,
   "samples": 50000,
   "mix": 0.3,
   "seed": 0,
@@ -320,6 +416,12 @@
   "changed T=8": 0.00768
  },
  {
+  "price loss": 11.394084477966391,
+  "plan loss": 7.936458769782767,
+  "success": 0.9653173389381018,
+  "price loss noisy": 34.97158773268449,
+  "plan loss noisy": 7.936458769782767,
+  "success noisy": 0.9653173389381018,
   "samples": 50000,
   "mix": 0.3,
   "seed": 1,
@@ -340,6 +442,12 @@
   "changed T=8": 0.013600000000000001
  },
  {
+  "price loss": 8.958148237496701,
+  "plan loss": 1.893192166852735,
+  "success": 0.9941007915214803,
+  "price loss noisy": 32.6735075107616,
+  "plan loss noisy": 1.893192166852735,
+  "success noisy": 0.9941007915214803,
   "samples": 50000,
   "mix": 0.3,
   "seed": 2,
@@ -360,6 +468,12 @@
   "changed T=8": 0.01012
  },
  {
+  "price loss": 8.988624068855776,
+  "plan loss": 4.103227788708939,
+  "success": 0.9849660499956306,
+  "price loss noisy": 32.623844992042535,
+  "plan loss noisy": 4.103227788708939,
+  "success noisy": 0.9849660499956306,
   "samples": 50000,
   "mix": 0.3,
   "seed": 3,
@@ -380,6 +494,12 @@
   "changed T=8": 0.010920000000000001
  },
  {
+  "price loss": 10.855692155962302,
+  "plan loss": 2.776122480169325,
+  "success": 0.9899597706342008,
+  "price loss noisy": 35.64948555401372,
+  "plan loss noisy": 2.776122480169325,
+  "success noisy": 0.9899597706342008,
   "samples": 50000,
   "mix": 0.3,
   "seed": 4,
@@ -400,6 +520,12 @@
   "changed T=8": 0.01052
  },
  {
+  "price loss": 17.1467033947785,
+  "plan loss": 18.33623207015662,
+  "success": 0.9247424032642817,
+  "price loss noisy": 34.41859391652933,
+  "plan loss noisy": 18.33623207015662,
+  "success noisy": 0.9247424032642817,
   "samples": 50000,
   "mix": 0.5,
   "seed": 0,
@@ -420,6 +546,12 @@
   "changed T=8": 0.0010800000000000002
  },
  {
+  "price loss": 21.797863717015673,
+  "plan loss": 9.893297378453186,
+  "success": 0.9594685777503449,
+  "price loss noisy": 39.46494028561253,
+  "plan loss noisy": 9.893297378453186,
+  "success noisy": 0.9594685777503449,
   "samples": 50000,
   "mix": 0.5,
   "seed": 1,
@@ -440,6 +572,12 @@
   "changed T=8": 0.0015999999999999999
  },
  {
+  "price loss": 18.54098572845606,
+  "plan loss": 4.963954858150334,
+  "success": 0.9846022503833755,
+  "price loss noisy": 37.59156567753945,
+  "plan loss noisy": 4.963954858150334,
+  "success noisy": 0.9846022503833755,
   "samples": 50000,
   "mix": 0.5,
   "seed": 2,
@@ -460,6 +598,12 @@
   "changed T=8": 0.00124
  },
  {
+  "price loss": 18.563288734290573,
+  "plan loss": 6.492488190928792,
+  "success": 0.9780418642722843,
+  "price loss noisy": 37.553676040093734,
+  "plan loss noisy": 6.492488190928792,
+  "success noisy": 0.9780418642722843,
   "samples": 50000,
   "mix": 0.5,
   "seed": 3,
@@ -480,6 +624,12 @@
   "changed T=8": 0.00128
  },
  {
+  "price loss": 19.741422650568005,
+  "plan loss": 5.326529041136689,
+  "success": 0.9819740989904472,
+  "price loss noisy": 38.81584088819139,
+  "plan loss noisy": 5.326529041136689,
+  "success noisy": 0.9819740989904472,
   "samples": 50000,
   "mix": 0.5,
   "seed": 4,
@@ -500,6 +650,12 @@
   "changed T=8": 0.00128
  },
  {
+  "price loss": 1.9306292332232835,
+  "plan loss": 15.84304554120116,
+  "success": 0.9482121280915945,
+  "price loss noisy": 18.77203294267851,
+  "plan loss noisy": 15.84304554120116,
+  "success noisy": 0.9482121280915945,
   "samples": 2000,
   "mix": 0.0,
   "seed": 0,
@@ -520,6 +676,12 @@
   "changed T=8": 0.15392
  },
  {
+  "price loss": 1.9252676501659685,
+  "plan loss": 15.4399367036755,
+  "success": 0.9483676174803457,
+  "price loss noisy": 20.136446682006284,
+  "plan loss noisy": 15.4399367036755,
+  "success noisy": 0.9483676174803457,
   "samples": 2000,
   "mix": 0.0,
   "seed": 1,
@@ -540,6 +702,12 @@
   "changed T=8": 0.12328000000000001
  },
  {
+  "price loss": 1.7892104241010653,
+  "plan loss": 15.072317935824673,
+  "success": 0.9507094129715438,
+  "price loss noisy": 19.69980656259161,
+  "plan loss noisy": 15.072317935824673,
+  "success noisy": 0.9507094129715438,
   "samples": 2000,
   "mix": 0.0,
   "seed": 2,
@@ -560,6 +728,12 @@
   "changed T=8": 0.14800000000000002
  },
  {
+  "price loss": 2.3082076057043244,
+  "plan loss": 18.73892308414505,
+  "success": 0.9374854549416912,
+  "price loss noisy": 18.255946566420405,
+  "plan loss noisy": 18.73892308414505,
+  "success noisy": 0.9374854549416912,
   "samples": 2000,
   "mix": 0.0,
   "seed": 3,
@@ -580,6 +754,12 @@
   "changed T=8": 0.13916000000000003
  },
  {
+  "price loss": 1.8794887668578921,
+  "plan loss": 16.677778038624076,
+  "success": 0.9423431361115528,
+  "price loss noisy": 19.342779997403092,
+  "plan loss noisy": 16.677778038624076,
+  "success noisy": 0.9423431361115528,
   "samples": 2000,
   "mix": 0.0,
   "seed": 4,

@@ -1,7 +1,7 @@
 """A finite now-or-later exam with a proven error bound (CPU; numpy, and scipy for the adversary).
 
 The examiner knows P. Every question is "from state s, with reward r1 at step 1 and r at step 2,
-which action first?". Questions come in three kinds (names follow the proof of Theorem 5):
+which action first?". Questions come in three kinds (names follow the proof of Theorem 9):
   A) tie probes: one-step rewards y +- eta * D^, where actions a, b tie for best at y
   B) plain one-step questions: does the model pick sigma(x) at x for reward r_j?
   C) value probes: r1 = -V_P(r_j) + q +- eta * D^, then r_j
